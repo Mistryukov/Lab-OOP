@@ -6,19 +6,41 @@ using System.Text.RegularExpressions;
 
 namespace PersonLib
 {
-    public enum Sex
-    {
-        Male,
-        Female
-    }
-
+    /// <summary>
+    /// Хранит и предоставляет доступ к набору личной информации о человеке
+    /// </summary>
     public class Person
-    {
-        private string _name;
-        private string _surname;
-        private int _age;
-        private Sex _sex;
+    {        
+        //TODO: RSDN +
+        /// <summary>
+        /// Максимальный возраст
+        /// </summary>
+        public const int MaxAge = 120;
 
+        //TODO: RSDN +
+        /// <summary>
+        /// Минимальный   возраст
+        /// </summary>
+        public const int MinAge = 0;
+
+        /// <summary>
+        /// Приватное поле, обозначающее имя персоны
+        /// </summary>
+        private string _name;
+
+        /// <summary>
+        /// Приватное поле, обозначающее фамилию персоны
+        /// </summary>
+        private string _surname;
+
+        /// <summary>
+        /// Приватное поле, обозначающее возраст персоны
+        /// </summary>
+        private int _age;
+
+        /// <summary>
+        /// Свойство объекта класса Person "Имя"
+        /// </summary>
         public string Name
         {
             get
@@ -27,10 +49,16 @@ namespace PersonLib
             }
             set
             {
-                _name = StringFormat.NameFormat(value);
+                //TODO: validation см. след. +
+                string verifiedName = StringFormat.Verificate(value, "Имя");
+                StringFormat.CompareLanguage(verifiedName, _surname);
+                _name = verifiedName;
             }
         }
 
+        /// <summary>
+        /// Свойство объекта класса Person "Фамилия"
+        /// </summary>
         public string Surname
         {
             get
@@ -39,10 +67,19 @@ namespace PersonLib
             }
             set
             {
-                _surname = StringFormat.NameFormat(value);
+                //TODO: validation добавить в стрингформат метод,
+                //который будет сравнивать два поступающих значения
+                //(имя фамилия в любом порядке) на раскладку (ру/англ) +
+                string verifiedSurname = 
+                    StringFormat.Verificate(value, "Фамилия");
+                StringFormat.CompareLanguage(verifiedSurname, _name);
+                _surname = verifiedSurname;
             }
         }
 
+        /// <summary>
+        /// Свойство объекта класса Person "Возраст"
+        /// </summary>
         public int Age
         {
             get
@@ -51,15 +88,31 @@ namespace PersonLib
             }
             set
             {
-                if (value >= 0)
+                if (value > MaxAge || value < MinAge)
                 {
-                    _age = value;
+                    //TODO: RSDN +
+                    //TODO: duplication +
+                    throw new ArgumentException(
+                        $"Возраст вне допустимого диапазона " +
+                        $"({MinAge}-{MaxAge})"
+                        );
                 }
+                _age = value;
             }
         }
 
+        /// <summary>
+        /// Свойство объекта класса Person "Пол"
+        /// </summary>
         public Sex Sex { get; set; }
 
+        /// <summary>
+        /// Конструктор объекта класса Person
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="surname"></param>
+        /// <param name="age"></param>
+        /// <param name="sex"></param>
         public Person(string name, string surname, int age, Sex sex)
         {
             Name = name;
@@ -68,14 +121,33 @@ namespace PersonLib
             Sex = sex;
         }
 
-        public Person(): this("Иван","Петров",25,Sex.Male)
-        { }
+        //TODO: RSDN+
+        /// <summary>
+        /// Конструктор пустого объекта класса Person
+        /// </summary>
+        public Person() {}
 
+        /// <summary>
+        /// Конструктор объекта класса Person с параметрами по умолчанию
+        /// </summary>
+        /// <param name="useDefaults"></param>
+        public Person(bool useDefaults)
+            : this("Владимир", "Путин", 74, Sex.Male)
+        {}
+
+        /// <summary>
+        /// Предоставляет все данные о персоне
+        /// </summary>
+        /// <returns>Строка с информацией из полей персоны</returns>
         public string GetInfo()
         {
             return $" {Name}; {Surname}; {Age}; {Sex}";
-        }       
+        }
 
+        /// <summary>
+        /// Создает условно случайную персону из набора имен и фамилий
+        /// </summary>
+        /// <returns>Заполненный объект класса Person</returns>
         public static Person GetRandomPerson()
         {
             Random random = new Random();
@@ -96,148 +168,10 @@ namespace PersonLib
 
             string name = names[random.Next(names.Length)];
             string surname = surnames[random.Next(surnames.Length)];
-            int age = random.Next(0, 99);
-            Sex sex = (Sex)random.Next(0,2);
+            int age = random.Next(MinAge, MaxAge);
+            Sex sex = (Sex)random.Next(0, 2);
 
             return new Person(name, surname, age, sex);
-        }
-    }
-
-
-    public class PersonList
-    {
-        private Person[] _items;
-        private int _count;
-
-        public int Count
-        {
-            get
-            {
-                return _count;
-            }
-        }
-
-        public PersonList()
-        {
-            _items = new Person[3];
-            _count = 0;
-        }
-
-        public void Add(Person item)
-        {
-            if (_count == _items.Length)
-            {
-                Expand();
-            }
-            _items[_count] = item;
-            _count++;
-        }
-
-        private void Expand()
-        {
-            Person[] newItems = new Person[_items.Length+1];
-            for (int i = 0; i < _items.Length; i++)
-            {
-                newItems[i] = _items[i];
-            }
-            _items = newItems;
-        }
-
-        public Person this[int index]
-        {
-            get
-            {
-                if (index<0 || index>=_count)
-                {
-                    throw new IndexOutOfRangeException();
-                }
-                else return _items[index];
-            }
-            set
-            {
-                if (index < 0 || index >= _count)
-                {
-                    throw new IndexOutOfRangeException();
-                }
-                else _items[index] = value;
-            }
-        }
-
-        public void RemoveAt(int index)
-        {
-            if ( index<0 || index>=_count)
-            {
-                throw new IndexOutOfRangeException();
-            }
-            for (int i = index; i < _count - 1 ; i++)
-            {
-                _items[i] = _items[i + 1];
-            }
-            _count--;
-            _items[_count] = null;
-        }
-
-        public int IndexOf(Person item)
-        {
-            for (int i = 0; i < _count; i++)
-            {
-                if (_items[i] == item)
-                {
-                    return i;
-                }
-            }
-            return -1;
-        }
-
-        public void Clear()
-        {
-            for (int i = 0; i < _count; i++)
-            {
-                _items[i] = null;
-            }
-            _count = 0;
-        }
-
-        public void Remove(Person item)
-        {
-            int index = IndexOf(item);
-
-            if (index != -1)
-            {
-                RemoveAt(index);
-            }
-        }           
-    }
-
-    public static class StringFormat
-    {
-        public static string NameFormat(string value)
-        {
-            if (string.IsNullOrEmpty(value))
-            {
-                throw new ArgumentException("Имя не может быть пустым");
-            }
-
-            value = Regex.Replace(value.Trim(), @"\s+", " ");
-
-            string pattern = @"^[А-Яа-яЁёA-Za-z]+(?:[ -][А-Яа-яЁёA-Za-z]+)*$";
-
-            if (!Regex.IsMatch(value, pattern))
-            {
-                throw new ArgumentException(
-                    "Введенные данные не соответствуют формату"
-                    );
-            }
-
-            string[] words = value.ToLower().Split(' ', '-');
-
-            for (int i = 0; (i < words.Length);  i++)
-            {
-                char[] letters = words[i].ToCharArray();
-                letters[0] = Char.ToUpper(letters[0]);
-                words[i] = string.Join("", letters);
-            }
-            return string.Join("-", words);                
         }
     }
 }

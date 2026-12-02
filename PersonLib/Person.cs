@@ -48,9 +48,11 @@ namespace PersonLib
                 return _name;
             }
             set
-            {                
-                //TODO: validation см. след.
-                _name = StringFormat.NameFormat(value);                
+            {
+                //TODO: validation см. след. +
+                string verifiedName = StringFormat.Verificate(value, "Имя");
+                StringFormat.CompareLanguage(verifiedName, _surname);
+                _name = verifiedName;
             }
         }
 
@@ -65,15 +67,13 @@ namespace PersonLib
             }
             set
             {
-                //TODO: validation добавить в стрингформат метод который будет сравнивать два поступающих значения  (имя фамилия в любом порядке) на раскладку (ру/англ)
-                if (Regex.IsMatch(_name, StringFormat.RussianPattern))
-                {
-                    _surname = StringFormat.RussianFormat(value);
-                }
-                else
-                {
-                    _surname = StringFormat.EnglishFormat(value);
-                }                
+                //TODO: validation добавить в стрингформат метод,
+                //который будет сравнивать два поступающих значения
+                //(имя фамилия в любом порядке) на раскладку (ру/англ) +
+                string verifiedSurname = 
+                    StringFormat.Verificate(value, "Фамилия");
+                StringFormat.CompareLanguage(verifiedSurname, _name);
+                _surname = verifiedSurname;
             }
         }
 
@@ -88,12 +88,13 @@ namespace PersonLib
             }
             set
             {
-                if (value >= MaxAge || value <= MinAge)
+                if (value > MaxAge || value < MinAge)
                 {
                     //TODO: RSDN +
                     //TODO: duplication +
                     throw new ArgumentException(
-                        $"Возраст вне допустимого диапазона ({MinAge}-{MaxAge})"
+                        $"Возраст вне допустимого диапазона " +
+                        $"({MinAge}-{MaxAge})"
                         );
                 }
                 _age = value;
@@ -122,15 +123,22 @@ namespace PersonLib
 
         //TODO: RSDN+
         /// <summary>
-        /// Конструктор по умолчанию объекта класса Person
+        /// Конструктор пустого объекта класса Person
         /// </summary>
-        public Person(): this("Иван", "Петров", 25, Sex.Male)
-        { }
+        public Person() {}
+
+        /// <summary>
+        /// Конструктор объекта класса Person с параметрами по умолчанию
+        /// </summary>
+        /// <param name="useDefaults"></param>
+        public Person(bool useDefaults)
+            : this("Владимир", "Путин", 74, Sex.Male)
+        {}
 
         /// <summary>
         /// Предоставляет все данные о персоне
         /// </summary>
-        /// <returns>Строка с информацией из  полей конкретной персоны</returns>
+        /// <returns>Строка с информацией из полей персоны</returns>
         public string GetInfo()
         {
             return $" {Name}; {Surname}; {Age}; {Sex}";

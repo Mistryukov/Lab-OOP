@@ -11,13 +11,11 @@ namespace PersonLib
     /// </summary>
     public class Person
     {        
-        //TODO: RSDN +
         /// <summary>
         /// Максимальный возраст
         /// </summary>
         public const int MaxAge = 120;
 
-        //TODO: RSDN +
         /// <summary>
         /// Минимальный   возраст
         /// </summary>
@@ -49,7 +47,6 @@ namespace PersonLib
             }
             set
             {
-                //TODO: validation см. след. +
                 string verifiedName = StringFormat.Verificate(value, "Имя");
                 StringFormat.CompareLanguage(verifiedName, _surname);
                 _name = verifiedName;
@@ -67,9 +64,6 @@ namespace PersonLib
             }
             set
             {
-                //TODO: validation добавить в стрингформат метод,
-                //который будет сравнивать два поступающих значения
-                //(имя фамилия в любом порядке) на раскладку (ру/англ) +
                 string verifiedSurname = 
                     StringFormat.Verificate(value, "Фамилия");
                 StringFormat.CompareLanguage(verifiedSurname, _name);
@@ -90,8 +84,6 @@ namespace PersonLib
             {
                 if (value > MaxAge || value < MinAge)
                 {
-                    //TODO: RSDN +
-                    //TODO: duplication +
                     throw new ArgumentException(
                         $"Возраст вне допустимого диапазона " +
                         $"({MinAge}-{MaxAge})"
@@ -121,7 +113,6 @@ namespace PersonLib
             Sex = sex;
         }
 
-        //TODO: RSDN+
         /// <summary>
         /// Конструктор пустого объекта класса Person
         /// </summary>

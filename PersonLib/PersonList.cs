@@ -10,13 +10,11 @@ namespace PersonLib
     /// </summary>
     public class PersonList
     {
-        //TODO: XML +
         /// <summary>
         /// Размер списка по умолчанию
         /// </summary>
         private const int DefaultListLenght = 4;
 
-        //TODO: XML +
         /// <summary>
         /// Множитель изменения размера списка
         /// </summary>
@@ -105,7 +103,6 @@ namespace PersonLib
             }
         }
 
-        //TODO: XML +
         /// <summary>
         /// Позволяет обращаться к объектам класса Person, 
         /// находящихся в списках PersonList, по внутренним индексам

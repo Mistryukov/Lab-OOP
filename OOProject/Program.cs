@@ -119,6 +119,7 @@ internal class Program
     /// <returns>Заполненный объект класса Person</returns>
     static Person CreatePerson()
     {
+        //TODO: RSDN
         Person TemporaryPerson = new();
 
         var actionList = new List<Tuple<string, Action<string>>>()

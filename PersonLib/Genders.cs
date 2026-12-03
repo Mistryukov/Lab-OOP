@@ -9,7 +9,6 @@ namespace PersonLib
     /// </summary>
     public enum Sex
     {
-        //TODO: XML +
         /// <summary>
         /// Мужской пол
         /// </summary>
@@ -18,7 +17,6 @@ namespace PersonLib
         /// <summary>
         /// Женский пол
         /// </summary>
-        //TODO: XML +
         Female
     }
 }

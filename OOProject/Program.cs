@@ -119,26 +119,26 @@ internal class Program
     /// <returns>Заполненный объект класса Person</returns>
     static Person CreatePerson()
     {
-        //TODO: RSDN
-        Person TemporaryPerson = new();
+        //TODO: RSDN+
+        Person temporaryPerson = new();
 
         var actionList = new List<Tuple<string, Action<string>>>()
         {
             new("Введите имя (только ru/eng символы): ",
                 (input) =>
                 {
-                    TemporaryPerson.Name = input;
+                    temporaryPerson.Name = input;
                 }),
             new("Введите фамилию (только ru/eng символы): ",
                 (input) =>
                 {
-                    TemporaryPerson.Surname = input;
+                    temporaryPerson.Surname = input;
                 }),
             new($"Введите возраст от {Person.MinAge} до {Person.MaxAge}: ",
                 (input) =>
                 {
                     int parsedAge = int.Parse(input);
-                    TemporaryPerson.Age = parsedAge;
+                    temporaryPerson.Age = parsedAge;
                 }),
             new("Введите пол (0 - Мужчина, 1 - Женщина): ",
                 (input) =>
@@ -148,13 +148,13 @@ internal class Program
                     {
                         case "0":
                         {
-                            TemporaryPerson.Sex = Sex.Male;
+                            temporaryPerson.Sex = Sex.Male;
                             break;
                         }
 
                         case "1":
                         {
-                            TemporaryPerson.Sex = Sex.Female;
+                            temporaryPerson.Sex = Sex.Female;
                             break;
                         }
 
@@ -172,7 +172,7 @@ internal class Program
             ActionHandler(action.Item1, action.Item2);
         }
 
-        return TemporaryPerson;
+        return temporaryPerson;
     }
 
 
